@@ -1,0 +1,97 @@
+# {project_name} — 精华长文
+
+> 面向读者的方法论概览
+> 源产物: `{artifact_path}`
+> 生成时间: `{created_at}`
+
+---
+
+## 前言
+
+{preface}
+
+---
+
+## 背景与问题
+
+{background}
+
+## 核心方法论
+
+{core_methodology}
+
+---
+
+## 关键发现
+
+{key_findings}
+
+---
+
+## 实践指南
+
+### 操作流程
+
+{operational_workflow}
+
+### 关键判断点
+
+{decision_points}
+
+### 常见陷阱
+
+{common_pitfalls}
+
+---
+
+## 技术细节
+
+### 数据处理要点
+
+{data_processing_notes}
+
+### 指标计算说明
+
+{metric_calculation_notes}
+
+### 脚本使用参考
+
+{script_usage_reference}
+
+---
+
+## 经验法则
+
+> 以下规则从原始产物中提炼，可作为快速决策参考。
+
+{heuristics_digest}
+
+---
+
+## 案例
+
+### 案例 1: {case_1_title}
+
+{case_1_content}
+
+### 案例 2: {case_2_title}
+
+{case_2_content}
+
+---
+
+## 延伸阅读
+
+{further_reading}
+
+---
+
+## 附录：Skill 清单
+
+| Skill | 话题 | 一句话说明 |
+|-------|------|-----------|
+{skill_quick_ref}
+
+---
+
+*本文由 artifact-distill 从 `{artifact_path}` 中蒸馏生成，面向需要快速理解方法论全貌的读者。*

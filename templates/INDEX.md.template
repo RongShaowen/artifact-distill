@@ -1,0 +1,71 @@
+# {project_name} — 能力总览
+
+> 自动生成 by artifact-distill
+> 源产物: `{artifact_path}`
+> 生成时间: `{created_at}`
+
+---
+
+## 概述
+
+{project_overview}
+
+本索引汇总从产物中蒸馏出的全部 Skill，按话题分类组织，并展示 Skill 间的引用与依赖关系。
+
+---
+
+## 话题类型一览
+
+| # | 话题ID | 话题名称 | Skill数量 | 覆盖领域 |
+|---|--------|----------|-----------|----------|
+{topics_summary_table}
+
+---
+
+## Skill 详细列表
+
+{topics_skills_detail}
+
+---
+
+## Skill 引用关系图
+
+```mermaid
+graph TD
+    %% 节点定义
+{mermaid_nodes}
+
+    %% 引用关系
+{mermaid_edges}
+
+    %% 样式
+    classDef topic fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
+    classDef skill fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1px
+    classDef data fill:#e8f5e8,stroke:#388e3c,stroke-width:1px
+```
+
+---
+
+## 脚本资产索引
+
+| 脚本名 | 类型 | 关联Skill | 说明 |
+|--------|------|-----------|------|
+{scripts_table}
+
+---
+
+## 使用指南
+
+### 快速开始
+
+1. 查阅上方 Skill 列表，定位目标话题
+2. 阅读对应 `skills/{skill_slug}/SKILL.md` 获取完整能力说明
+3. 按需执行 `scripts/` 下的数据处理或计算脚本
+
+### Skill 调用关系
+
+{invocation_guide}
+
+---
+
+*本索引由 artifact-distill 自动生成*

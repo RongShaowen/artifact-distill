@@ -1,0 +1,92 @@
+# 流水线状态
+
+> 自动生成 by artifact-distill
+> 产物: `{artifact_path}`
+> 最后更新: `{last_updated}`
+
+---
+
+## 当前阶段
+
+| 项目 | 值 |
+|------|-----|
+| 当前阶段 | `{current_stage}` |
+| 阶段进度 | `{stage_progress}` |
+| 总体进度 | `{overall_progress}` |
+| 断点位置 | `{checkpoint_position}` |
+
+---
+
+## 阶段进度
+
+- [x] S1 — 产物识别与输入（已完成）
+- [ ] S2 — 诊断分析
+  - [ ] 内容解析
+  - [ ] 可蒸馏性评估
+  - [ ] 话题识别
+- [ ] S3 — Skill 生成
+  - [ ] 话题拆分
+  - [ ] 模板填充
+  - [ ] 脚本生成
+- [ ] S4 — 验证
+  - [ ] test-prompts 执行
+  - [ ] 结果校验
+- [ ] S5 — 输出整理
+  - [ ] 目录结构生成
+  - [ ] INDEX 生成
+  - [ ] DIGEST 生成
+
+---
+
+## Skill 生成进度
+
+| Skill slug | 话题 | 状态 | 备注 |
+|------------|------|------|------|
+{skill_progress_table}
+
+---
+
+## 断点续跑信息
+
+### 检查点
+
+| 检查点ID | 阶段 | 状态 | 时间戳 | 备注 |
+|----------|------|------|--------|------|
+{checkpoints_table}
+
+### 恢复指令
+
+若流水线中断，可从最近检查点恢复：
+
+```bash
+# 从断点恢复
+python -m artifact_distill resume --artifact "{artifact_path}" --checkpoint "{latest_checkpoint_id}"
+```
+
+### 恢复前置条件
+
+{recovery_prerequisites}
+
+---
+
+## 错误与警告
+
+| 时间 | 级别 | 阶段 | 消息 |
+|------|------|------|------|
+{errors_warnings_table}
+
+---
+
+## 配置快照
+
+```json
+{
+  "artifact_path": "{artifact_path}",
+  "output_dir": "{output_dir}",
+  "options": {options_json}
+}
+```
+
+---
+
+*本文件由 artifact-distill 流水线自动维护*

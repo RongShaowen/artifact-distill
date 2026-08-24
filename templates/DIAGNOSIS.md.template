@@ -1,0 +1,85 @@
+# 产物诊断报告
+
+> 自动蒸馏系统 — 诊断阶段产出
+
+---
+
+## 1. 基本信息
+
+| 项目 | 值 |
+|------|-----|
+| 产物路径 | `{artifact_path}` |
+| 产物类型 | `{artifact_type}` |
+| 文件大小 | `{file_size}` |
+| 创建时间 | `{created_at}` |
+| 诊断时间 | `{diagnosis_time}` |
+| 内容语言 | `{language}` |
+
+## 2. 内容概要
+
+**主题领域**: `{domain}`
+
+**核心关键词**: `{keywords}`
+
+**内容摘要**:
+
+{content_summary}
+
+## 3. 可蒸馏性评估
+
+| 维度 | 评分 | 说明 |
+|------|------|------|
+| 信息密度 | `{density_score}/10` | {density_comment} |
+| 方法论含量 | `{methodology_score}/10` | {methodology_comment} |
+| 可复用性 | `{reusability_score}/10` | {reusability_comment} |
+| 结构化程度 | `{structure_score}/10` | {structure_comment} |
+| 独特性 | `{uniqueness_score}/10` | {uniqueness_comment} |
+| **综合评分** | **`{overall_score}/10`** | {overall_comment} |
+
+**蒸馏建议**: `{distill_recommendation}`
+
+> 评分标准：7+ 值得完整蒸馏；4-6 建议部分提取；<4 不建议蒸馏
+
+## 4. 识别的话题类型
+
+基于内容分析，识别出以下可蒸馏的话题：
+
+| # | 话题ID | 话题标题 | 类型 | 预估Skill数量 | 置信度 |
+|---|--------|----------|------|---------------|--------|
+{topics_table}
+
+### 话题详情
+
+{topics_detail}
+
+## 5. 建议提取重点
+
+### 5.1 高价值区域
+
+{high_value_sections}
+
+### 5.2 数据/脚本资产
+
+{data_assets}
+
+### 5.3 方法论/流程资产
+
+{methodology_assets}
+
+### 5.4 判断规则/经验资产
+
+{heuristic_assets}
+
+## 6. 风险与注意事项
+
+{risks_and_notes}
+
+## 7. 推荐蒸馏路线
+
+```
+{recommended_pipeline}
+```
+
+---
+
+*本报告由 artifact-distill 诊断模块自动生成*

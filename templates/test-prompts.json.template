@@ -1,0 +1,99 @@
+{
+  "$schema": "test-prompts-v1",
+  "skill_slug": "{skill_slug}",
+  "skill_name": "{skill_name}",
+  "generated_at": "{created_at}",
+  "source_artifact": "{artifact_path}",
+  "test_suites": {
+    "should_invoke": {
+      "description": "应调用场景：明确属于本 Skill 能力范围的请求",
+      "prompts": [
+        {
+          "id": "invoke-01",
+          "prompt": "{invoke_prompt_1}",
+          "expect": "invoke",
+          "reason": "{invoke_reason_1}"
+        },
+        {
+          "id": "invoke-02",
+          "prompt": "{invoke_prompt_2}",
+          "expect": "invoke",
+          "reason": "{invoke_reason_2}"
+        },
+        {
+          "id": "invoke-03",
+          "prompt": "{invoke_prompt_3}",
+          "expect": "invoke",
+          "reason": "{invoke_reason_3}"
+        }
+      ]
+    },
+    "should_not_invoke": {
+      "description": "诱饵场景：表面相关但不属于本 Skill 范围的请求",
+      "prompts": [
+        {
+          "id": "bait-01",
+          "prompt": "{bait_prompt_1}",
+          "expect": "skip",
+          "reason": "{bait_reason_1}"
+        },
+        {
+          "id": "bait-02",
+          "prompt": "{bait_prompt_2}",
+          "expect": "skip",
+          "reason": "{bait_reason_2}"
+        },
+        {
+          "id": "bait-03",
+          "prompt": "{bait_prompt_3}",
+          "expect": "skip",
+          "reason": "{bait_reason_3}"
+        }
+      ]
+    },
+    "boundary": {
+      "description": "边界模糊场景：需要上下文判断是否调用的请求",
+      "prompts": [
+        {
+          "id": "boundary-01",
+          "prompt": "{boundary_prompt_1}",
+          "expect": "conditional",
+          "context_hint": "{boundary_context_1}",
+          "reason": "{boundary_reason_1}"
+        },
+        {
+          "id": "boundary-02",
+          "prompt": "{boundary_prompt_2}",
+          "expect": "conditional",
+          "context_hint": "{boundary_context_2}",
+          "reason": "{boundary_reason_2}"
+        }
+      ]
+    },
+    "cross_skill_confusion": {
+      "description": "跨 Skill 混淆场景：可能被误路由到其他 Skill 的请求",
+      "prompts": [
+        {
+          "id": "cross-01",
+          "prompt": "{cross_prompt_1}",
+          "expect": "invoke",
+          "confusable_with": "{confusable_skill_1}",
+          "discrimination_hint": "{discrimination_hint_1}",
+          "reason": "{cross_reason_1}"
+        },
+        {
+          "id": "cross-02",
+          "prompt": "{cross_prompt_2}",
+          "expect": "skip",
+          "should_route_to": "{should_route_to_2}",
+          "reason": "{cross_reason_2}"
+        }
+      ]
+    }
+  },
+  "evaluation_criteria": {
+    "precision": "误调用率 < 10%",
+    "recall": "漏调用率 < 15%",
+    "boundary_accuracy": "边界场景正确率 > 70%"
+  }
+}

@@ -1,0 +1,210 @@
+"""
+{script_title}
+{script_description}
+=====================================
+自动生成 by artifact-distill
+源产物: {artifact_path}
+话题: {topic_title}
+生成时间: {created_at}
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import sys
+from dataclasses import dataclass, field
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+# ===== 日志配置 =====
+LOG_FORMAT = '%(asctime)s [%(levelname)s] %(message)s'
+logging.basicConfig(level=logging.INFO, format=LOG_FORMAT)
+logger = logging.getLogger(__name__)
+
+# ===== 指标定义区域 =====
+# {metric_definitions}
+# 由生成过程填充具体指标定义，格式示例：
+# METRIC_DEFINITIONS: dict[str, str] = {
+#     'metric_name': '指标中文名及含义说明',
+# }
+
+
+@dataclass
+class CalculationResult:
+    """计算结果。"""
+    metrics: dict[str, Any] = field(default_factory=dict)
+    details: pd.DataFrame = field(default_factory=pd.DataFrame)
+    summary: pd.DataFrame = field(default_factory=pd.DataFrame)
+
+
+class PipelineError(Exception):
+    """计算管道运行时错误，由 main() 统一捕获并 exit。"""
+
+
+def parse_args() -> argparse.Namespace:
+    """解析命令行参数。"""
+    parser = argparse.ArgumentParser(
+        description='{script_title}：{cli_description}',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument('source', help='输入数据文件路径（Excel/CSV）')
+    parser.add_argument('output_dir', nargs='?', default=None,
+                        help='输出目录（默认：源文件所在目录）')
+    parser.add_argument('--sheet-name', default='{default_sheet_name}',
+                        help='工作表名')
+    parser.add_argument('--input-format', choices=['excel', 'csv'], default='excel',
+                        help='输入文件格式（默认: excel）')
+    parser.add_argument('--output-format', choices=['excel', 'csv', 'json'], default='excel',
+                        help='输出格式（默认: excel）')
+    parser.add_argument('--dry-run', action='store_true', help='仅计算不写入')
+    parser.add_argument('--verbose', action='store_true', help='详细输出')
+    # {custom_args}
+    args = parser.parse_args()
+    return args
+
+
+def validate_paths(src: str, out_dir: str | None) -> tuple[str, str]:
+    """校验输入路径并生成输出路径。"""
+    if not os.path.isfile(src):
+        raise PipelineError(f'文件不存在: {src}')
+    if out_dir is None:
+        out_dir = os.path.dirname(os.path.abspath(src))
+    if not os.path.isdir(out_dir):
+        raise PipelineError(f'输出目录不存在: {out_dir}')
+    return (
+        out_dir,
+        os.path.join(out_dir, '{output_metrics_filename}'),
+    )
+
+
+def load_data(src: str, sheet_name: str, input_format: str = 'excel') -> pd.DataFrame:
+    """加载输入数据。"""
+    try:
+        if input_format == 'csv':
+            df = pd.read_csv(src)
+        else:
+            df = pd.read_excel(src, sheet_name=sheet_name)
+    except ValueError as e:
+        raise PipelineError(f"读取工作表 '{sheet_name}' 失败: {e}") from e
+    except Exception as e:
+        raise PipelineError(f'读取文件失败: {e}') from e
+    if df.empty:
+        raise PipelineError('数据为空，无数据可计算')
+    return df
+
+
+# ===== 计算函数区域 =====
+# {calculation_functions}
+# 由生成过程填充具体计算函数，每个函数遵循以下模式：
+#
+# def calc_{metric_name}(df: pd.DataFrame) -> float:
+#     """计算 {metric_name}。"""
+#     ...
+
+
+class MetricsCalculator:
+    """{calculator_class_docstring}"""
+
+    def __init__(self, df: pd.DataFrame) -> None:
+        self.df = df
+        self.n: int = len(df)
+
+    # {calculation_steps}
+
+    def calculate_all(self) -> CalculationResult:
+        """执行全部指标计算并汇总。"""
+        metrics: dict[str, Any] = {}
+        details_rows: list[dict[str, Any]] = []
+
+        # {calculation_calls}
+        # 示例:
+        # metrics['metric_name'] = calc_metric_name(self.df)
+        # details_rows.append({
+        #     '指标': 'metric_name',
+        #     '中文名': '指标中文名',
+        #     '值': metrics['metric_name'],
+        #     '说明': '计算说明',
+        # })
+
+        summary = pd.DataFrame(details_rows) if details_rows else pd.DataFrame(
+            columns=['指标', '中文名', '值', '说明']
+        )
+        return CalculationResult(
+            metrics=metrics,
+            details=summary,
+            summary=summary,
+        )
+
+
+def write_outputs(
+    out_path: str,
+    result: CalculationResult,
+    output_format: str = 'excel',
+) -> None:
+    """写入计算结果。"""
+    try:
+        if output_format == 'json':
+            with open(out_path, 'w', encoding='utf-8') as f:
+                json.dump(result.metrics, f, ensure_ascii=False, indent=2)
+            logger.info('计算结果已保存: %s (JSON)', out_path)
+        elif output_format == 'csv':
+            result.summary.to_csv(out_path, index=False, encoding='utf-8-sig')
+            logger.info('计算结果已保存: %s (CSV)', out_path)
+        else:
+            with pd.ExcelWriter(out_path, engine='openpyxl') as writer:
+                result.summary.to_excel(writer, sheet_name='指标汇总', index=False)
+                # {extra_sheets}
+            logger.info('计算结果已保存: %s (Excel)', out_path)
+    except PermissionError as e:
+        raise PipelineError(f'文件被占用或无写入权限: {e}') from e
+    except Exception as e:
+        raise PipelineError(f'写入文件失败: {e}') from e
+
+
+def main() -> None:
+    """主入口。"""
+    try:
+        args = parse_args()
+        out_dir, out_path = validate_paths(args.source, args.output_dir)
+        df = load_data(args.source, args.sheet_name, args.input_format)
+    except PipelineError as e:
+        logger.error('%s', e)
+        sys.exit(1)
+
+    logger.info('读取数据: %d 行, %d 列', len(df), len(df.columns))
+
+    calculator = MetricsCalculator(df)
+
+    try:
+        result = calculator.calculate_all()
+    except PipelineError as e:
+        logger.error('%s', e)
+        sys.exit(1)
+    except Exception as e:
+        logger.error('计算过程中发生异常: %s', e)
+        sys.exit(1)
+
+    if args.verbose or args.dry_run:
+        print('\n=== 计算结果 ===')
+        print(result.summary.to_string(index=False))
+
+    if args.dry_run:
+        print('\n=== DRY RUN（未写入文件） ===')
+        return
+
+    try:
+        write_outputs(out_path, result, args.output_format)
+    except PipelineError as e:
+        logger.error('%s', e)
+        sys.exit(1)
+
+    print('\n=== 指标汇总 ===')
+    print(result.summary.to_string(index=False))
+
+
+if __name__ == '__main__':
+    main()

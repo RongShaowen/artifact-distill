@@ -1,0 +1,183 @@
+---
+name: {skill_name}
+slug: {skill_slug}
+version: "1.0.0"
+source_artifact: "{artifact_path}"
+topic: "{topic_title}"
+topic_id: "{topic_id}"
+tags: [{tags}]
+author: "artifact-distill"
+created: "{created_at}"
+---
+
+# {skill_title}
+
+> {skill_tagline}
+
+## 概述
+
+{skill_overview}
+
+---
+
+## 分析视角
+
+> 本节定义该 Skill 面对问题时的切入角度和思维框架。
+
+{analysis_perspective}
+
+### 核心假设
+
+{core_assumptions}
+
+### 关键指标
+
+| 指标名 | 定义 | 计算方式 | 参考脚本 |
+|--------|------|----------|----------|
+{key_metrics_table}
+
+---
+
+## 技术能力
+
+> 本节定义 Skill 可执行的具体技术操作，包括数据处理和指标计算。
+
+### 数据处理能力
+
+**入口脚本**: `scripts/{data_processor_script}`
+
+**能力描述**:
+
+{data_processing_description}
+
+**输入格式**:
+
+```
+{input_format}
+```
+
+**输出格式**:
+
+```
+{output_format}
+```
+
+**核心处理步骤**:
+
+{processing_steps_list}
+
+### 指标计算能力
+
+**入口脚本**: `scripts/{calculator_script}`
+
+**能力描述**:
+
+{calculation_description}
+
+**计算公式**:
+
+{calculation_formulas}
+
+---
+
+## 判断规则
+
+> 本节编码从原始产物中提炼的决策规则和启发式方法。
+
+### 规则总览
+
+| 规则ID | 规则描述 | 触发条件 | 动作 | 置信度 |
+|--------|----------|----------|------|--------|
+{rules_table}
+
+### 详细规则
+
+{rules_detail}
+
+### 经验法则
+
+{heuristics}
+
+---
+
+## 质量标准
+
+> 使用本 Skill 产出结果时应满足的质量门槛。
+
+### 必达标准
+
+{must_have_criteria}
+
+### 建议标准
+
+{should_have_criteria}
+
+### 验证方法
+
+{validation_method}
+
+---
+
+## 边界与限制
+
+### 适用场景
+
+{applicable_scenarios}
+
+### 不适用场景
+
+{inapplicable_scenarios}
+
+### 已知限制
+
+{known_limitations}
+
+### 依赖关系
+
+| 依赖项 | 类型 | 说明 |
+|--------|------|------|
+{dependencies_table}
+
+---
+
+## 使用示例
+
+### 示例 1: {example_1_title}
+
+**输入**:
+
+```
+{example_1_input}
+```
+
+**预期输出**:
+
+```
+{example_1_output}
+```
+
+### 示例 2: {example_2_title}
+
+**输入**:
+
+```
+{example_2_input}
+```
+
+**预期输出**:
+
+```
+{example_2_output}
+```
+
+---
+
+## 版本历史
+
+| 版本 | 日期 | 变更说明 |
+|------|------|----------|
+| 1.0.0 | {created_at} | 初始版本，从 `{artifact_path}` 蒸馏生成 |
+
+---
+
+*本文件由 artifact-distill 自动生成，基于产物 `{artifact_path}` 的 {topic_title} 话题*
